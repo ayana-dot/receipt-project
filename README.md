@@ -53,6 +53,110 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## API de Receipts
+
+La API está disponible en `http://localhost:8000`.
+
+### Endpoints
+
+| Método | Ruta | Descripción | Códigos de respuesta |
+|---|---|---|---|
+| GET | `/api/receipts` | Lista paginada de receipts (15 por página). Filtros: `status` y `customer_name`. | 200 |
+| POST | `/api/receipts` | Crear un receipt. | 201, 422 |
+| GET | `/api/receipts/{receipt}` | Mostrar un receipt específico. | 200, 404 |
+| PUT | `/api/receipts/{receipt}` | Actualizar un receipt completo. | 200, 404, 422 |
+| PATCH | `/api/receipts/{receipt}` | Actualizar parcialmente un receipt. | 200, 404, 422 |
+| DELETE | `/api/receipts/{receipt}` | Eliminar un receipt. | 204, 404 |
+
+### Modelo Receipt
+
+| Campo | Tipo | Detalle |
+|---|---|---|
+| `id` | int | Identificador del registro. |
+| `number` | string | Único, max 50. Ej: `REC-0001`. |
+| `customer_name` | string | Nombre del cliente, max 255. |
+| `customer_email` | string|null | Email del cliente, válido. |
+| `amount` | decimal(8,2) | Monto entre `0` y `999999.99`. |
+| `currency` | string | Default `USD`. Valores permitidos: `USD`, `EUR`, `COP`, `MXN`. |
+| `status` | string | Default `pending`. Valores permitidos: `pending`, `paid`, `cancelled`. |
+| `issued_at` | datetime ISO 8601 | Fecha de emisión. |
+| `notes` | text|null | Notas opcionales. |
+| `created_at` | timestamp | Fecha de creación. |
+| `updated_at` | timestamp | Fecha de actualización. |
+
+### Ejemplo de input para POST `/api/receipts`
+
+```json
+{
+  "number": "REC-0001",
+  "customer_name": "Juan Pérez",
+  "customer_email": "juan@example.com",
+  "amount": 150.0,
+  "currency": "USD",
+  "status": "pending",
+  "issued_at": "2025-01-15T10:30:00",
+  "notes": "Pago mensual"
+}
+```
+
+### Ejemplo de output `ReceiptResource`
+
+```json
+{
+  "data": {
+    "id": 1,
+    "number": "REC-0001",
+    "customer_name": "Juan Pérez",
+    "customer_email": "juan@example.com",
+    "amount": "150.00",
+    "currency": "USD",
+    "status": "pending",
+    "issued_at": "2025-01-15T10:30:00.000000Z",
+    "notes": "Pago mensual",
+    "created_at": "2025-01-15T10:30:00.000000Z",
+    "updated_at": "2025-01-15T10:30:00.000000Z"
+  }
+}
+```
+
+### Ejemplo de lista paginada `GET /api/receipts`
+
+```json
+{
+  "data": [
+    "...array de ReceiptResource..."
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 1,
+    "per_page": 15,
+    "total": 5
+  },
+  "links": {
+    "...": "..."
+  }
+}
+```
+
+### Validaciones
+
+#### POST `/api/receipts`
+
+- `number`: required, string, max 50, unique:receipts
+- `customer_name`: required, string, max 255
+- `customer_email`: nullable, email
+- `amount`: required, decimal con 0 a 2 decimales, min 0, max 999999.99
+- `currency`: required, in:USD,EUR,COP,MXN
+- `status`: sometimes, in:pending,paid,cancelled
+- `issued_at`: required, date
+- `notes`: nullable, string
+
+#### PUT/PATCH `/api/receipts/{receipt}`
+
+- PATCH soporta actualización parcial.
+- Todos los campos son `sometimes`, excepto `notes` que es `nullable` y `status` que es `sometimes`.
+- `number` aplica `unique` ignorando el ID actual.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
