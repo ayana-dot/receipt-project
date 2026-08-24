@@ -29,6 +29,42 @@ In addition, [Laracasts](https://laracasts.com) contains thousands of video tuto
 
 You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
+## API Endpoints
+
+### Receipts CRUD
+
+- `GET /api/receipts` — lista recibos con paginación de 15 elementos por página
+- `POST /api/receipts` — crea un recibo y responde con `201 Created`
+- `GET /api/receipts/{receipt}` — muestra un recibo específico
+- `PUT /api/receipts/{receipt}` — actualiza un recibo existente
+- `DELETE /api/receipts/{receipt}` — elimina un recibo y responde con `204 No Content`
+
+## Receipt Model
+
+Campos del modelo `Receipt`:
+
+- `id` — entero autoincremental
+- `number` — string único, número de recibo
+- `issuer_name` — string, nombre de quien emite
+- `issuer_tax_id` — string nullable, tax ID del emisor
+- `recipient_name` — string, nombre de quien recibe
+- `recipient_tax_id` — string nullable, tax ID del receptor
+- `amount` — decimal(10,2), monto
+- `currency` — string con valor por defecto `USD`
+- `issue_date` — date, fecha de emisión
+- `notes` — text nullable, notas
+- `status` — string con valor por defecto `issued`
+- `created_at` / `updated_at` — timestamps
+
+### Monedas aceptadas
+
+`USD`, `EUR`, `ARS`, `BOB`, `BRL`, `CLP`, `COP`, `MXN`, `PEN`, `UYU`
+
+### Estados posibles
+
+- `issued`
+- `cancelled`
+
 ## Agentic Development
 
 Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
