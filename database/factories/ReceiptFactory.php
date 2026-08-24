@@ -18,7 +18,6 @@ class ReceiptFactory extends Factory
     public function definition(): array
     {
         return [
-            'order_id' => null,
             'number' => fake()->unique()->numerify('REC-####'),
             'issuer_name' => fake()->name(),
             'issuer_tax_id' => fake()->optional()->numerify('########-#'),

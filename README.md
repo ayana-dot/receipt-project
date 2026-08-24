@@ -39,30 +39,6 @@ You can also watch bite-sized lessons with real-world projects on [Laravel Learn
 - `PUT /api/receipts/{receipt}` — actualiza un recibo existente
 - `DELETE /api/receipts/{receipt}` — elimina un recibo y responde con `204 No Content`
 
-### Crear recibos con `order_id`
-
-`POST /api/receipts` acepta el campo opcional `order_id`.
-
-Cuando se envía `order_id`, el backend consulta `GET http://localhost:8000/api/orders/{id}` en orders-repo y usa los datos de la orden para autocompletar el recibo:
-
-- `number` → `REC-{order_id}-{timestamp}-{random}`
-- `issuer_name` → `Orders System`
-- `recipient_name` → `customer_name` de la orden
-- `amount` → `total` de la orden
-- `currency` → `USD`
-- `issue_date` → fecha actual
-- `notes` → `notes` de la orden o `Generated from order #{order_id}` si la orden no trae notas
-- `status` → `issued`
-
-Si el usuario envía datos junto con `order_id`, los campos del usuario tienen prioridad sobre los valores autocompletados por la orden. Por ejemplo, si se envía `amount: 200` junto con `order_id: 5`, se conserva `amount: 200`.
-
-#### Errores al usar `order_id`
-
-- `422 Unprocessable Entity` — si la orden no existe en orders-repo, o si la orden devuelve datos inválidos como `customer_name` nulo, `total` nulo, `total <= 0` o `total` no numérico
-- `502 Bad Gateway` — si la API de orders-repo no responde o no puede ser alcanzada
-
-Sin `order_id`, el endpoint mantiene el comportamiento anterior: el cliente debe enviar todos los campos requeridos del recibo.
-
 ## Receipt Model
 
 Campos del modelo `Receipt`:
