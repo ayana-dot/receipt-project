@@ -14,6 +14,10 @@ return [
     |
     */
 
+    'orders_api' => [
+        'url' => env('ORDERS_API_URL', 'http://localhost:8000'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
